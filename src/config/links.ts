@@ -16,7 +16,13 @@ export interface BiolinkItem {
   description?: string;
   url: string;
   featured?: boolean;
-  actionType?: 'link' | 'transfer' | 'wifi' | 'branches' | 'modal';
+  actionType?:
+    | 'link'
+    | 'whatsapp-demo'
+    | 'transfer'
+    | 'wifi'
+    | 'branches'
+    | 'modal';
   modalTitle?: string;
   modalMessage?: string;
 }
@@ -92,9 +98,9 @@ export const BIOLINKS: BiolinkItem[] = [
   {
     id: 'whatsapp',
     label: 'WhatsApp',
-    url: WHATSAPP_URL,
+    url: '',
     featured: true,
-    actionType: 'link',
+    actionType: 'whatsapp-demo',
   },
   {
     id: 'combo',

@@ -10,6 +10,7 @@ import { BranchesModal } from './components/BranchesModal';
 import { CutsGallery } from './components/CutsGallery';
 import { PendingLinkModal } from './components/PendingLinkModal';
 import { TransferModal } from './components/TransferModal';
+import { WhatsAppDemoModal } from './components/WhatsAppDemoModal';
 import { WifiModal } from './components/WifiModal';
 import {
   BIOLINKS,
@@ -27,10 +28,15 @@ export default function App() {
   const [branchesOpen, setBranchesOpen] = useState(false);
   const [transferOpen, setTransferOpen] = useState(false);
   const [wifiOpen, setWifiOpen] = useState(false);
+  const [whatsappDemoOpen, setWhatsappDemoOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
 
   const handleActionClick = (item: BiolinkItem) => {
+    if (item.actionType === 'whatsapp-demo') {
+      setWhatsappDemoOpen(true);
+      return;
+    }
     if (item.actionType === 'transfer') {
       setTransferOpen(true);
       return;
@@ -224,6 +230,11 @@ export default function App() {
         branches={BRANCHES}
         whatsappUrl={WHATSAPP_URL}
         onClose={() => setBranchesOpen(false)}
+      />
+      <WhatsAppDemoModal
+        open={whatsappDemoOpen}
+        whatsappUrl={WHATSAPP_URL}
+        onClose={() => setWhatsappDemoOpen(false)}
       />
       <PendingLinkModal item={pendingItem} onClose={() => setPendingItem(null)} />
     </div>
