@@ -1,0 +1,6 @@
+{
+  "name": "El Club de la Carne",
+  "description": "Landing page y biolink oficial de El Club de la Carne. Accesos directos a WhatsApp, Instagram, lista de precios, club de clientes VIP y opiniones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
