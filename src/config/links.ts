@@ -1,3 +1,8 @@
+import logoElClub from '../assets/images/logo_el_club.png';
+import colitaCuadrilImg from '../assets/images/receta_colita_cuadril_1798511170376.jpg';
+import cuadrilOvaladoImg from '../assets/images/receta_cuadril_ovalado_1798517581143.jpg';
+import tomahawkFinoImg from '../assets/images/receta_tomahawk_fino_1798517581239.jpg';
+
 export type BiolinkId =
   | 'whatsapp'
   | 'transfer'
@@ -49,6 +54,10 @@ export const TRANSFER_ALIAS = 'feriadecarnes.mp';
 
 export const WHATSAPP_URL = 'https://wa.me/541157581922';
 
+export const INSTAGRAM_HANDLE = 'ElClubDeLaCarne_lp';
+
+export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
+
 export const WIFI_INFO = {
   network: 'feriadecarne',
   password: 'feria2026',
@@ -57,8 +66,8 @@ export const WIFI_INFO = {
 export const BRAND = {
   name: 'El Club de la Carne',
   tagline: 'Los mejores cortes, siempre',
-  logoUrl: '/assets/logo_el_club.png',
-  heroBackdropUrl: '/src/assets/images/receta_colita_cuadril_1798511170376.jpg',
+  logoUrl: logoElClub,
+  heroBackdropUrl: colitaCuadrilImg,
 } as const;
 
 export const BRANCHES: BranchLocation[] = [
@@ -134,7 +143,7 @@ export const BIOLINKS: BiolinkItem[] = [
   {
     id: 'instagram',
     label: 'Instagram',
-    url: 'https://www.instagram.com/elclubdelacarne_lp/',
+    url: INSTAGRAM_URL,
     actionType: 'link',
   },
   {
@@ -162,7 +171,7 @@ export const MEAT_CUTS: MeatCutShowcase[] = [
     id: 'colita-cuadril',
     title: 'Receta: Colita de cuadril',
     subtitle: 'Ver receta paso a paso',
-    imageUrl: '/src/assets/images/receta_colita_cuadril_1798511170376.jpg',
+    imageUrl: colitaCuadrilImg,
     recipeUrl:
       'https://drive.google.com/file/d/1Lc065S7LACMmywcx__lpByChVcudhZaO/view?usp=sharing',
     alt: 'Colita de cuadril magra de color rojo intenso sobre piedra oscura con romero y ajo',
@@ -172,7 +181,7 @@ export const MEAT_CUTS: MeatCutShowcase[] = [
     id: 'cuadril',
     title: 'Receta: Cuadril',
     subtitle: 'Ver receta',
-    imageUrl: '/src/assets/images/receta_cuadril_ovalado_1798517581143.jpg',
+    imageUrl: cuadrilOvaladoImg,
     recipeUrl:
       'https://drive.google.com/file/d/1yk3F66Ows1X0Sw2DMPtZKcRL_DE301yq/view?usp=sharing',
     alt: 'Bifes de cuadril ovalados y magros de color rojo rubí sobre piedra basalto negra',
@@ -182,7 +191,7 @@ export const MEAT_CUTS: MeatCutShowcase[] = [
     id: 'tomahawk',
     title: 'Receta: Tomahawk',
     subtitle: 'Ver receta',
-    imageUrl: '/src/assets/images/receta_tomahawk_fino_1798517581239.jpg',
+    imageUrl: tomahawkFinoImg,
     recipeUrl:
       'https://drive.google.com/file/d/1i9SaJg_XDaQPQPfmhUolzJbW2s9TtS5c/view?usp=sharing',
     alt: 'Corte tomahawk de grosor medio-fino con hueso sellado y centro rojo intenso sobre tabla oscura',

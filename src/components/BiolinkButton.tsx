@@ -1,5 +1,6 @@
+import type { MouseEvent } from 'react';
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
-import type { BiolinkItem } from '../config/links';
+import { INSTAGRAM_HANDLE, type BiolinkItem } from '../config/links';
 import { ActionIcon, getIconBadgeClasses } from './ActionIcons';
 
 interface BiolinkButtonProps {
@@ -10,6 +11,57 @@ interface BiolinkButtonProps {
 export function BiolinkButton({ item, onPendingClick }: BiolinkButtonProps) {
   const hasLink = Boolean(item.url.trim());
   const isFeatured = Boolean(item.featured);
+
+  const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (item.id !== 'instagram' || typeof navigator === 'undefined') {
+      return;
+    }
+
+    const ua = navigator.userAgent;
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+    if (isAndroid) {
+      event.preventDefault();
+      const fallback = encodeURIComponent(item.url);
+      window.location.href = `intent://www.instagram.com/${INSTAGRAM_HANDLE}/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${fallback};end`;
+      return;
+    }
+
+    if (isIOS) {
+      event.preventDefault();
+      let appOpened = false;
+
+      const markOpened = () => {
+        appOpened = true;
+      };
+
+      const cleanup = () => {
+        window.clearTimeout(timer);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        window.removeEventListener('pagehide', markOpened);
+      };
+
+      const onVisibilityChange = () => {
+        if (document.visibilityState === 'hidden') {
+          markOpened();
+          cleanup();
+        }
+      };
+
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      window.addEventListener('pagehide', markOpened, { once: true });
+
+      const timer = window.setTimeout(() => {
+        cleanup();
+        if (!appOpened && document.visibilityState === 'visible') {
+          window.location.href = item.url;
+        }
+      }, 700);
+
+      window.location.href = `instagram://user?username=${INSTAGRAM_HANDLE}`;
+    }
+  };
 
   const surfaceClasses = isFeatured
     ? 'bg-[#16130F] border-[#C9A05B]/45 hover:bg-[#1D1812] hover:border-[#E0BF82]/75'
@@ -64,6 +116,7 @@ export function BiolinkButton({ item, onPendingClick }: BiolinkButtonProps) {
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={handleLinkClick}
         className={sharedClasses}
       >
         {innerContent}
