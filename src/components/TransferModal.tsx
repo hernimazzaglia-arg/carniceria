@@ -87,7 +87,7 @@ export function TransferModal({ open, alias, onClose }: TransferModalProps) {
             id="transfer-modal-title"
             className="font-display text-[26px] font-semibold leading-tight text-[#F6F1E7]"
           >
-            Abonar por transferencia
+            Transferir
           </h2>
 
           <p className="mt-2 text-xs tracking-[0.02em] text-[#B3AA9C]">

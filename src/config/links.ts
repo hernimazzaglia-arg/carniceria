@@ -100,7 +100,7 @@ export const BRANCHES: BranchLocation[] = [
 export const BIOLINKS: BiolinkItem[] = [
   {
     id: 'transfer',
-    label: 'Abonar por transferencia',
+    label: 'Transferir',
     url: '',
     actionType: 'transfer',
   },
@@ -125,10 +125,10 @@ export const BIOLINKS: BiolinkItem[] = [
   },
   {
     id: 'points',
-    label: 'Sumá puntos con tus compras',
+    label: 'Sumá puntos',
     url: '',
     actionType: 'modal',
-    modalTitle: 'Sumá puntos con tus compras',
+    modalTitle: 'Sumá puntos',
     modalMessage: 'Próximamente',
   },
   {
